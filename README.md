@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Dhan Shree Chem — website (Option B "Liquid Gold")
 
-## Getting Started
-
-First, run the development server:
+Next.js 15 · GSAP (ScrollTrigger, SplitText) · Lenis smooth scroll · Three.js / React Three Fiber.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build && npm start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Brand
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Token | Hex | Use |
+|---|---|---|
+| Gold | `#F5C62C` | Hero liquid, highlights, primary buttons, numbers |
+| Red | `#D90404` | Sparingly: hover fills, accents, oxygen atoms, paper-section italics |
+| Navy (3rd) | `#0B1626` | Page background |
+| Paper | `#F4F1EA` | Light sections |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Fonts: Inter Tight (display/body), Instrument Serif italic (accents), JetBrains Mono (labels).
 
-## Learn More
+## What is where
 
-To learn more about Next.js, take a look at the following resources:
+- `src/components/three/LiquidGold.tsx` — molten-gold WebGL shader in the home hero (reacts to the pointer).
+- `src/components/three/Molecule.tsx` + `src/lib/molecules.ts` — live 3D molecules (MEG, DEG, TEG, glucose, starch, aromatic solvent).
+- `src/components/Transition.tsx` — gold "pour" page transition; use `TLink` for internal links.
+- `src/components/Loader.tsx` — hexagon filling with liquid, first visit per tab session.
+- `src/components/Motion.tsx` — text reveals, scroll-lit text, counters, magnetic buttons, marquee.
+- `src/lib/site.ts` — **contact details and form endpoint (fill these in)**.
+- `src/lib/products.ts` — product catalogue.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contact, WhatsApp, form, map
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- All contact details live in `src/lib/site.ts` (phones, email, WhatsApp number, address, map query).
+- The quote form builds a ready-to-send enquiry and opens it in **WhatsApp** (to `site.whatsapp`) or the visitor's **email app** (to `site.email`) — no server needed.
+- The Contact page embeds Google Maps for `site.mapQuery`, with a "Get directions" link.
+- Logo: `public/brand/logo.png` (transparent cut-out of the client's logo); app icon: `src/app/icon.png`.
 
-## Deploy on Vercel
+## Optional next
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. A vector (SVG) version of the logo for the sharpest result at large sizes.
+2. Photography — suggested prompts (navy/gold grade, shallow depth of field):
+   - "Macro of golden viscous liquid glucose pouring in slow motion, dark navy background, studio rim light, 8k"
+   - "Row of blue HDPE chemical drums in a clean warehouse, cinematic low angle, navy and amber grade"
+   - "Fine white maize starch powder in raking light, dust particles, dark background"
+   - "Clear glycol in laboratory glassware, gold back light, minimal, navy backdrop"
