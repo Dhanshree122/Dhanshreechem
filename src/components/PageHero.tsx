@@ -3,15 +3,13 @@ import { Parallax, Reveal, SplitReveal } from "./Motion";
 import { HexCluster, SectionLabel } from "./Bits";
 
 export default function PageHero({
-  n,
   eyebrow,
   title,
   lead,
   aside,
   tone = "dark",
 }: {
-  n: string;
-  eyebrow: string;
+  eyebrow: ReactNode;
   title: ReactNode;
   lead: ReactNode;
   aside?: ReactNode;
@@ -23,7 +21,7 @@ export default function PageHero({
         <HexCluster />
       </Parallax>
       <div className="wrap grid12">
-        <SectionLabel n={n} className="c-1-12">
+        <SectionLabel className="c-1-12 page-hero-eyebrow">
           {eyebrow}
         </SectionLabel>
         <SplitReveal as="h1" className="t-h1 page-hero-title" immediate>

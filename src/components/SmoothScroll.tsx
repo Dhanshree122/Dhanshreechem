@@ -10,7 +10,7 @@ export const getLenis = () => lenisInstance;
 export default function SmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 1 });
+    const lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1.4 });
     lenisInstance = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);

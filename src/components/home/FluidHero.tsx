@@ -3,7 +3,7 @@
 /**
  * Adapted from the Heavy UI "Fieldwork Studio Hero" (SPDX-License-Identifier: Apache-2.0).
  * Fluid-mask reveal: moving the pointer splats dye and velocity into a GPU Navier–Stokes
- * solver; the trail reveals the red through the solid gold field, and flows across the giant word.
+ * solver; the trail reveals black ink through the white field, and flows across the giant word.
  */
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -132,9 +132,9 @@ void main() {
 }
 `;
 
-const BASE = "#F5C62C"; // gold field
-const REVEAL = "#D90404"; // red fluid trail
-const INK = "#F5C62C"; // the word turns gold where the red flows over it
+const BASE = "#FFFFFF"; // white field
+const REVEAL = "#000000"; // black ink trail
+const INK = "#FFFFFF"; // the word turns white where the black ink flows over it
 
 const hexToVec3 = (hex: string) => {
   const num = parseInt(hex.replace("#", ""), 16);
@@ -142,7 +142,7 @@ const hexToVec3 = (hex: string) => {
 };
 
 const WORD = "PURITY";
-const STATEMENT = "Glycols, confectionery ingredients and industrial solvents — sourced ethically,";
+const STATEMENT = "Glycols, Confectionery ingredients and Industrial Solvents — sourced ethically,";
 const STATEMENT_HL = "delivered when promised.";
 const SERVICES = [
   { label: "Glycols", href: "/products#glycols" },
@@ -377,12 +377,23 @@ export default function FluidHero() {
 
     let inkOn = 0;
     let t0 = Infinity;
+    // If the word texture is drawn before the letters and web font have settled (slow load,
+    // background tab), the canvas paints over the real word. Redraw it a few times once inked.
+    const redraws: number[] = [];
+    let disposed = false;
+    const settleText = () => {
+      [400, 1500, 3500].forEach((ms) => redraws.push(window.setTimeout(buildText, ms)));
+      document.fonts?.ready.then(() => {
+        if (!disposed) buildText();
+      });
+    };
     const cancelReady = whenReady(() => {
       t0 = performance.now();
       inkOn = window.setTimeout(() => {
         buildText();
         maskRevealMat.uniforms.uTextOn.value = 1;
         hero.classList.add("inked");
+        settleText();
       }, 1850);
     });
 
@@ -507,6 +518,8 @@ export default function FluidHero() {
       cancelAnimationFrame(raf);
       cancelReady();
       window.clearTimeout(inkOn);
+      disposed = true;
+      redraws.forEach((id) => window.clearTimeout(id));
       hero.classList.remove("inked");
       textTex?.dispose();
       ro.disconnect();
@@ -537,7 +550,7 @@ export default function FluidHero() {
 
       <div className="fsh-mark">
         <p className="fsh-meta fsh-rise fsh-d1">
-          <span>{site.descriptor} — since {site.founded}</span>
+          <span>Since {site.founded}</span>
           <span>Dahisar (E), Mumbai</span>
           <span className="fsh-clock">
             <b aria-hidden="true" />

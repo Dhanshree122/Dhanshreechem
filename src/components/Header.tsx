@@ -6,6 +6,7 @@ import { nav, site, telHref, waHref } from "@/lib/site";
 import { gsap } from "@/lib/gsap";
 import { TLink } from "./Transition";
 import HexLogo from "./HexLogo";
+import BrandName from "./BrandName";
 
 export default function Header() {
   const pathname = usePathname();
@@ -61,7 +62,7 @@ export default function Header() {
           <TLink href="/" className="brand" aria-label={`${site.name} — home`}>
             <HexLogo size={44} priority />
             <span className="brand-name">
-              Dhan Shree Chem
+              <BrandName />
               <small className="mono">{site.descriptor}</small>
             </span>
           </TLink>
@@ -105,7 +106,11 @@ export default function Header() {
           <a href={waHref()} target="_blank" rel="noopener noreferrer">
             WhatsApp
           </a>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          {site.emails.map((e) => (
+            <a key={e} href={`mailto:${e}`}>
+              {e}
+            </a>
+          ))}
         </div>
       </div>
     </>

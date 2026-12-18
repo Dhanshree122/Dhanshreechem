@@ -21,7 +21,7 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#F5C62C",
+          background: "#FFFFFF",
           padding: "64px 72px",
           color: "#0b0b0b",
           fontFamily: "sans-serif",
@@ -32,10 +32,10 @@ export default async function OpengraphImage() {
           <img src={logoSrc} width={112} height={105} alt="" />
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 40, fontWeight: 800, letterSpacing: -1 }}>DHAN SHREE CHEM</span>
-            <span style={{ fontSize: 22, letterSpacing: 4, color: "#D90404" }}>DEALERS IN CHEMICALS · SINCE 2013</span>
+            <span style={{ fontSize: 22, letterSpacing: 4, color: "#000000" }}>DEALER OF CHEMICALS · SINCE 2013</span>
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 200, fontWeight: 900, lineHeight: 0.9, letterSpacing: -6, color: "#D90404" }}>
+        <div style={{ display: "flex", fontSize: 200, fontWeight: 900, lineHeight: 0.9, letterSpacing: -6, color: "#000000" }}>
           PURITY
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>

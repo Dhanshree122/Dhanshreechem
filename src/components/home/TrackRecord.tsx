@@ -8,7 +8,7 @@ import { SectionLabel } from "../Bits";
 
 type NodeItem = {
   id: string;
-  left: string;
+  left?: string;
   right: string;
   pill: string;
   tilt: number;
@@ -37,63 +37,60 @@ const nodes: NodeItem[] = [
     id: "since",
     left: "SINCE",
     right: "2013",
-    pill: "Over a decade serving Indian chemical industry from Mumbai.",
+    pill: "Over a decade serving Indian Chemical Industry.",
     tilt: -4,
     align: "right",
     topPct: 16.5,
     icon: (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M24 12 H40 M28 12 V24 L16 46 C14.5 49 16.6 52 20 52 H44 C47.4 52 49.5 49 48 46 L36 24 V12" stroke="#f5c62c" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M21 40 H43" stroke="#d90404" strokeWidth="3.2" strokeLinecap="round" />
-        <circle cx="29" cy="45" r="2.2" fill="#d90404" />
-        <circle cx="36" cy="44" r="1.8" fill="#f5c62c" />
+        <path d="M24 12 H40 M28 12 V24 L16 46 C14.5 49 16.6 52 20 52 H44 C47.4 52 49.5 49 48 46 L36 24 V12" stroke="#ffffff" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M21 40 H43" stroke="#8e8e8e" strokeWidth="3.2" strokeLinecap="round" />
+        <circle cx="29" cy="45" r="2.2" fill="#8e8e8e" />
+        <circle cx="36" cy="44" r="1.8" fill="#ffffff" />
       </svg>
     ),
   },
   {
     id: "families",
-    left: "03",
     right: "FAMILIES",
-    pill: "Glycols, confectionery inputs & allied industrial chemicals.",
+    pill: "Solvents, Glycols, Confectionery Grade & Allied Industrial Chemicals.",
     tilt: 3.5,
     align: "left",
     topPct: 41.5,
     icon: (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <polygon points="32,8 43,14.5 43,27.5 32,34 21,27.5 21,14.5" stroke="#f5c62c" strokeWidth="3" strokeLinejoin="round" />
-        <polygon points="20,30 31,36.5 31,49.5 20,56 9,49.5 9,36.5" stroke="#f5c62c" strokeWidth="3" strokeLinejoin="round" />
-        <polygon points="44,30 55,36.5 55,49.5 44,56 33,49.5 33,36.5" stroke="#d90404" strokeWidth="3" strokeLinejoin="round" />
+        <polygon points="32,8 43,14.5 43,27.5 32,34 21,27.5 21,14.5" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
+        <polygon points="20,30 31,36.5 31,49.5 20,56 9,49.5 9,36.5" stroke="#ffffff" strokeWidth="3" strokeLinejoin="round" />
+        <polygon points="44,30 55,36.5 55,49.5 44,56 33,49.5 33,36.5" stroke="#8e8e8e" strokeWidth="3" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
     id: "grades",
-    left: "05",
     right: "GRADES",
-    pill: "MEG, DEG, TEG, liquid glucose & maize starch in regular supply.",
+    pill: "MEG, DEG, TEG, Liquid Glucose & Maize Starch in regular supply.",
     tilt: -3.5,
     align: "right",
     topPct: 63.5,
     icon: (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <path d="M32 10 C32 10 15 31 15 41.5 C15 50.6 22.6 58 32 58 C41.4 58 49 50.6 49 41.5 C49 31 32 10 32 10 Z" stroke="#f5c62c" strokeWidth="3.2" strokeLinejoin="round" />
-        <path d="M24 41 C24 45.5 27.6 49 32 49" stroke="#d90404" strokeWidth="3.2" strokeLinecap="round" />
+        <path d="M32 10 C32 10 15 31 15 41.5 C15 50.6 22.6 58 32 58 C41.4 58 49 50.6 49 41.5 C49 31 32 10 32 10 Z" stroke="#ffffff" strokeWidth="3.2" strokeLinejoin="round" />
+        <path d="M24 41 C24 45.5 27.6 49 32 49" stroke="#8e8e8e" strokeWidth="3.2" strokeLinecap="round" />
       </svg>
     ),
   },
   {
     id: "formats",
-    left: "02",
     right: "FORMATS",
-    pill: "Supplied in bulk tankers or intact HDPE drums to match plant intake.",
+    pill: "Supplied in bulk tankers or packed in intact HDPE drums and IBCs to suit the plant’s intake requirements.",
     tilt: 3.5,
     align: "left",
     topPct: 86.5,
     icon: (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-        <rect x="17" y="10" width="30" height="44" rx="5" stroke="#f5c62c" strokeWidth="3.2" />
-        <path d="M17 22 H47 M17 42 H47" stroke="#f5c62c" strokeWidth="3" />
-        <path d="M26 32 H38" stroke="#d90404" strokeWidth="3.4" strokeLinecap="round" />
+        <rect x="17" y="10" width="30" height="44" rx="5" stroke="#ffffff" strokeWidth="3.2" />
+        <path d="M17 22 H47 M17 42 H47" stroke="#ffffff" strokeWidth="3" />
+        <path d="M26 32 H38" stroke="#8e8e8e" strokeWidth="3.4" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -210,7 +207,7 @@ export default function TrackRecord() {
               style={{ ["--top" as string]: `${node.topPct}%`, ["--tilt" as string]: `${node.tilt}deg` }}
             >
               <div className="tr26-words">
-                <span className="tr26-word tr26-word--l">{node.left}</span>
+                {node.left && <span className="tr26-word tr26-word--l">{node.left}</span>}
                 <span className="tr26-slot" aria-hidden="true">
                   <span className="tr26-badge">{node.icon}</span>
                 </span>

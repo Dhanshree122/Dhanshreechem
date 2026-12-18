@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono, Instrument_Serif } from "next/font/google";
+import { Archivo, JetBrains_Mono, Instrument_Serif, UnifrakturMaguntia } from "next/font/google";
 import { site } from "@/lib/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import { TransitionProvider } from "@/components/Transition";
 import Loader from "@/components/Loader";
-import Cursor from "@/components/Cursor";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -16,6 +15,8 @@ import "./globals.css";
 const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans-face", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif-face", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
+// Old English blackletter for the company name, as in the brand artwork.
+const blackletter = UnifrakturMaguntia({ subsets: ["latin"], weight: "400", variable: "--font-blackletter-face", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -64,7 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable} ${blackletter.variable}`}
       suppressHydrationWarning
     >
       <head>
@@ -82,7 +83,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <GridLines />
         <ScrollProgress />
         <WhatsAppButton />
-        <Cursor />
         <div className="grain" aria-hidden="true" />
       </body>
     </html>

@@ -22,7 +22,7 @@ const familyConfig: Record<
   confectionery: {
     photo: "/products/confectionery.jpg",
     tone: "gold",
-    packing: "Bulk · Food-grade drums & bags",
+    packing: "Bulk · Drums & bags",
   },
   industrial: {
     photo: "/products/industrial.jpg",
@@ -149,6 +149,7 @@ function FamilyChapter({ cat, total }: { cat: Category; total: number }) {
                 {cat.title}
               </SplitReveal>
               <p className="pchap-desc pchap-stagger">{cat.long}</p>
+              {cat.sourcing && <p className="pchap-sourcing pchap-stagger">{cat.sourcing}</p>}
               {cat.note && <p className="pchap-note pchap-stagger">{cat.note}</p>}
             </div>
 
@@ -217,10 +218,14 @@ function FamilyChapter({ cat, total }: { cat: Category; total: number }) {
                     <p className="pchap-uses">{p.uses}</p>
                     <p className="gblade-spec-line mono">
                       <span>{p.formula}</span>
-                      <span className="gblade-sep" aria-hidden="true">
-                        ·
-                      </span>
-                      <span>CAS {p.cas}</span>
+                      {p.cas && (
+                        <>
+                          <span className="gblade-sep" aria-hidden="true">
+                            ·
+                          </span>
+                          <span>CAS {p.cas}</span>
+                        </>
+                      )}
                     </p>
                   </div>
 

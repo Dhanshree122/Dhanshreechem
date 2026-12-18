@@ -8,6 +8,7 @@ import { Parallax, Reveal, SplitReveal } from "@/components/Motion";
 import { TLink } from "@/components/Transition";
 import { SectionLabel } from "@/components/Bits";
 import HexLogo from "@/components/HexLogo";
+import BrandName from "@/components/BrandName";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -21,22 +22,35 @@ const pillars = [
   ["Since 2013", "Market experience"],
 ];
 
+/** Card colours and hover brush per milestone (yellow, red, black) */
+const milestoneTones = {
+  yellow: { fill: "#ffd84d", lead: "#d90404", trail: "#0b0b0b" },
+  red: { fill: "#b80303", lead: "#f5c62c", trail: "#0b0b0b" },
+  ink: { fill: "#1c1c1c", lead: "#d90404", trail: "#f5c62c" },
+} as const;
+
 const milestones = [
   {
     n: "01",
+    tone: "yellow" as const,
     badge: "2013",
     title: "Company established",
-    body: "Dhan Shree Chem began serving chemical industries from Mumbai with a focus on reliable supply.",
+    body: (
+      <>
+        <BrandName /> began serving chemical industries from Mumbai with a focus on reliable supply.
+      </>
+    ),
     icon: (
       <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
         <polygon points="50,10 84,30 84,70 50,90 16,70 16,30" stroke="currentColor" strokeWidth="1.4" />
         <polygon points="50,24 72,37 72,63 50,76 28,63 28,37" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
-        <circle cx="50" cy="50" r="6" fill="#d90404" />
+        <circle cx="50" cy="50" r="6" style={{ fill: "var(--ms-accent)" }} />
       </svg>
     ),
   },
   {
     n: "02",
+    tone: "red" as const,
     badge: "GROWTH",
     title: "Mumbai market strength",
     body: "Built a strong local footprint through prompt delivery, cost-effective sourcing and customer trust.",
@@ -45,13 +59,14 @@ const milestones = [
         <line x1="16" y1="80" x2="84" y2="80" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
         <rect x="22" y="56" width="12" height="24" stroke="currentColor" strokeWidth="1.4" />
         <rect x="44" y="40" width="12" height="40" stroke="currentColor" strokeWidth="1.4" />
-        <rect x="66" y="22" width="12" height="58" stroke="#d90404" strokeWidth="1.6" />
-        <polyline points="22,46 48,30 72,14" stroke="#d90404" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="66" y="22" width="12" height="58" style={{ stroke: "var(--ms-accent)" }} strokeWidth="1.6" />
+        <polyline points="22,46 48,30 72,14" style={{ stroke: "var(--ms-accent)" }} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
     n: "03",
+    tone: "ink" as const,
     badge: "TODAY",
     title: "Long-term supply partnerships",
     body: "Bulk and HDPE drum packing with clear commercial dialogue for manufacturers across India.",
@@ -62,7 +77,7 @@ const milestones = [
         <line x1="14" y1="50" x2="86" y2="50" stroke="currentColor" strokeOpacity="0.45" strokeWidth="1.2" />
         <line x1="20" y1="32" x2="80" y2="32" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1.1" />
         <line x1="20" y1="68" x2="80" y2="68" stroke="currentColor" strokeOpacity="0.28" strokeWidth="1.1" />
-        <circle cx="68" cy="32" r="4.5" fill="#d90404" />
+        <circle cx="68" cy="32" r="4.5" style={{ fill: "var(--ms-accent)" }} />
       </svg>
     ),
   },
@@ -77,7 +92,7 @@ const values = [
       <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <path d="M60 12 L102 28 V60 C102 85 83 102 60 110 C37 102 18 85 18 60 V28 Z" stroke="currentColor" strokeWidth="1.4" />
         <path d="M60 26 L90 38 V60 C90 78 76 91 60 97 C44 91 30 78 30 60 V38 Z" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.2" />
-        <path d="M44 60 L55 71 L78 48" stroke="#d90404" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M44 60 L55 71 L78 48" stroke="#8e8e8e" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
@@ -90,9 +105,9 @@ const values = [
         <polygon points="60,16 86,31 86,61 60,76 34,61 34,31" stroke="currentColor" strokeWidth="1.4" />
         <polygon points="34,61 60,76 60,106 34,121 8,106 8,76" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
         <polygon points="86,61 112,76 112,106 86,121 60,106 60,76" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.2" />
-        <circle cx="60" cy="46" r="6" stroke="#d90404" strokeWidth="2.2" />
-        <circle cx="34" cy="91" r="5" fill="#d90404" />
-        <circle cx="86" cy="91" r="5" fill="#d90404" />
+        <circle cx="60" cy="46" r="6" stroke="#8e8e8e" strokeWidth="2.2" />
+        <circle cx="34" cy="91" r="5" fill="#8e8e8e" />
+        <circle cx="86" cy="91" r="5" fill="#8e8e8e" />
       </svg>
     ),
   },
@@ -107,7 +122,7 @@ const values = [
         <line x1="38" y1="100" x2="82" y2="100" stroke="currentColor" strokeWidth="1.6" />
         <path d="M22 38 L10 66 H34 Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
         <path d="M98 38 L86 66 H110 Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-        <circle cx="60" cy="38" r="5.5" fill="#d90404" />
+        <circle cx="60" cy="38" r="5.5" fill="#8e8e8e" />
       </svg>
     ),
   },
@@ -142,20 +157,13 @@ export default function About() {
     <>
       <PageHero
         tone="light"
-        n="00"
-        eyebrow="About Dhan Shree Chem"
+        eyebrow="About"
         title={
           <>
             Serving chemical industries <em>since 2013.</em>
           </>
         }
         lead="Complete chemical supply with a reputation built on trust, goodwill and cost-effective, ethical distribution."
-        aside={
-          <>
-            <span>{site.addressLines[1]}</span>
-            <span>Mumbai · Maharashtra · India</span>
-          </>
-        }
       />
 
       <section className="section section-paper story">
@@ -193,7 +201,14 @@ export default function About() {
           </div>
           <Reveal className="story-milestones c-1-12">
             {milestones.map((m) => (
-              <BrushCard key={m.badge} className="milestone-card rounded-xl" stagger>
+              <BrushCard
+                key={m.badge}
+                className={`milestone-card milestone-card--${m.tone} rounded-xl`}
+                fillColor={milestoneTones[m.tone].fill}
+                leadColor={milestoneTones[m.tone].lead}
+                trailColor={milestoneTones[m.tone].trail}
+                stagger
+              >
                 <div className="milestone-top">
                   <span className="milestone-badge mono">{m.badge}</span>
                   <span className="milestone-n mono">{m.n}</span>
@@ -271,7 +286,9 @@ export default function About() {
               Overview
             </SectionLabel>
             <SplitReveal as="h2" className="t-h2 c-4-9">
-              Supply that matches <em>industrial reality.</em>
+              Supply that matches
+              <br />
+              <em>Industrial Reality.</em>
             </SplitReveal>
           </div>
           <Reveal>
@@ -296,9 +313,9 @@ export default function About() {
             <div className="quote-sign" data-stagger>
               <HexLogo size={40} />
               <span>
-                <strong>{site.contactPerson}</strong>
+                <BrandName />
                 <br />
-                <span className="mono">{site.name}</span>
+                <strong>{site.contactPerson}</strong>
               </span>
             </div>
           </Reveal>

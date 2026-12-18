@@ -21,14 +21,14 @@ const familyConfig: Record<
   confectionery: {
     image: "/products/confectionery.jpg",
     tone: "gold",
-    eyebrow: "Food-Process Ingredients",
-    context: "Confectionery & food manufacturing lines with documentation support.",
+    eyebrow: "HDPE Drums & Bags",
+    context: "Confectionery & Industrial grade with documentation support.",
   },
   industrial: {
     image: "/products/industrial.jpg",
     tone: "paper",
     eyebrow: "Regional Sourcing",
-    context: "Solvents & allied chemicals arranged with practical packing options.",
+    context: "Solvents & Allied Industrial Chemicals arranged with practical packing options.",
   },
 };
 
@@ -193,7 +193,7 @@ export default function Deliver() {
             Portfolio
           </SectionLabel>
           <SplitReveal as="h2" className="t-h2 c-4-6">
-            Three product families, held to <em>one standard.</em>
+            Chemicals product families, held to <em>one standard.</em>
           </SplitReveal>
           <div className="c-10-3 psplit-head-action">
             <TLink href="/products" className="link-arrow">

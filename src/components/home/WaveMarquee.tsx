@@ -147,7 +147,7 @@ export default function WaveMarquee({
         <path
           d={RIBBON_D}
           fill="none"
-          stroke={tone === "dark" ? "#f5c62c" : "#0b0b0b"}
+          stroke={tone === "dark" ? "#ffffff" : "#0b0b0b"}
           strokeWidth="58"
           strokeLinecap="round"
           strokeLinejoin="round"

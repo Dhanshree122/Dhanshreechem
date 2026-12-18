@@ -18,7 +18,6 @@ export default function Products() {
     <>
       <PageHero
         tone="light"
-        n="00"
         eyebrow="Product portfolio"
         title={
           <>

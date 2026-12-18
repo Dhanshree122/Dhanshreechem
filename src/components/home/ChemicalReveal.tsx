@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ScrollTrigger, prefersReducedMotion, useReadyAnim } from "@/lib/gsap";
 
 const STATEMENT =
-  "A focused portfolio for buyers who cannot afford delay. From mono ethylene glycol to liquid glucose, we connect reliable supply with clear communication — the foundation of long-term chemical trade.";
+  "A focused portfolio for buyers who cannot afford delay. We connect reliable supply with clear communication — the foundation of long-term chemical trade.";
 
 // Organic brush paths from Fountain-Launch-Hero-V2 (709 × 1012 turned sideways to 1012 × 709)
 const PAINT_D =

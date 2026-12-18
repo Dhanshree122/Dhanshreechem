@@ -7,7 +7,7 @@ import { getLenis } from "./SmoothScroll";
 /*
  * Scroll gauge as a live chemical reaction: a test tube on the right edge fills from the bottom as you
  * scroll. The reagent shifts from pale gold to deep red as the page "reacts", bubbles rise and pop at a
- * wobbling surface, scrolling fast makes it fizz and fume, and every quarter of the page flashes.
+ * wobbling surface, scrolling fast makes it fizz and fume.
  */
 
 const W = 34; // canvas size in css px
@@ -64,8 +64,6 @@ export default function ScrollProgress() {
     let level = 0; // eased liquid level
     let lastY = window.scrollY;
     let vel = 0; // eased scroll speed 0..1
-    let flash = 0;
-    let quarter = -1;
     let t = 0;
     let last = performance.now();
     let raf = 0;
@@ -82,9 +80,6 @@ export default function ScrollProgress() {
       lastY = y;
       if (pctRef.current) pctRef.current.textContent = `${String(Math.round(target * 100)).padStart(2, "0")}%`;
       topBtnRef.current?.classList.toggle("is-visible", target > 0.14);
-      const q = Math.floor(target * 4.0001);
-      if (quarter !== -1 && q > quarter) flash = 1; // reaction milestone
-      quarter = q;
     };
 
     // which colour is behind the tube decides the glass and label ink
@@ -115,7 +110,6 @@ export default function ScrollProgress() {
 
       level += (target - level) * Math.min(1, dt * 6);
       vel *= Math.pow(0.12, dt); // fizz settles in about a second
-      flash *= Math.pow(0.08, dt);
       const stir = Math.min(1, vel + agitate.current);
       agitate.current *= Math.pow(0.2, dt);
 
@@ -152,14 +146,6 @@ export default function ScrollProgress() {
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, W, H);
-
-      // glow behind the tube (stronger on milestones)
-      const glow = 0.18 + flash * 0.55 + stir * 0.15;
-      const g0 = ctx.createRadialGradient(TX + TW / 2, lv, 2, TX + TW / 2, lv, 26);
-      g0.addColorStop(0, rgba(top, glow));
-      g0.addColorStop(1, rgba(top, 0));
-      ctx.fillStyle = g0;
-      ctx.fillRect(0, 0, W, H);
 
       // glass body
       tubePath(ctx);
@@ -302,14 +288,14 @@ export default function ScrollProgress() {
     const targetY = ratio * Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     agitate.current = 1;
     const lenis = getLenis();
-    if (lenis) lenis.scrollTo(targetY, { duration: 1.1 });
+    if (lenis) lenis.scrollTo(targetY, { duration: 0.7 });
     else window.scrollTo({ top: targetY, behavior: "smooth" });
   };
 
   const scrollTop = () => {
     agitate.current = 1;
     const lenis = getLenis();
-    if (lenis) lenis.scrollTo(0, { duration: 1.3 });
+    if (lenis) lenis.scrollTo(0, { duration: 0.8 });
     else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 

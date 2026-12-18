@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "@/lib/gsap";
 import { site } from "@/lib/site";
 import HexLogo from "./HexLogo";
+import BrandName from "./BrandName";
 
 const WAVE =
   "M0 6 Q12.5 0 25 6 T50 6 T75 6 T100 6 T125 6 T150 6 T175 6 T200 6 L200 120 L0 120 Z";
@@ -64,7 +65,7 @@ export default function Loader() {
         <div className="loader-mask">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
             <g ref={liquid} transform="translate(0 100)">
-              <path ref={wave} d={WAVE} fill="#F5C62C" />
+              <path ref={wave} d={WAVE} fill="#ffffff" />
             </g>
           </svg>
         </div>
@@ -73,7 +74,7 @@ export default function Loader() {
         </div>
       </div>
       <div className="loader-meta mono">
-        <span>{site.name}</span>
+        <BrandName />
         <span>{site.descriptor}</span>
       </div>
       <span ref={count} className="loader-count">

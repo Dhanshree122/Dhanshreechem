@@ -3,16 +3,18 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
   name: "Dhan Shree Chem",
   tagline: "Purity You Trust",
-  descriptor: "Dealers in Chemicals",
+  descriptor: "Dealer of Chemicals",
   city: "Mumbai · India",
   founded: 2013,
   description:
     "Dhan Shree Chem distributes glycols, confectionery ingredients and industrial solvents from Mumbai — ethical sourcing, responsive delivery and packing built for Indian industry.",
   contactPerson: "Ankit Rabadia",
   email: "dhanshreechem@hotmail.com",
+  /** All public email addresses (the first is the main one, used by the quote form) */
+  emails: ["dhanshreechem@hotmail.com", "info@dhanshreechem.in"],
   phones: ["+91 98921 25015", "+91 98205 58807"],
-  /** WhatsApp number in international format, digits only (prod: "919892125015") */
-  whatsapp: "919082331784",
+  /** WhatsApp number in international format, digits only (same line as phones[0]) */
+  whatsapp: "919892125015",
   addressLines: [
     "502, Paradise Tower, Misquita Nagar",
     "Vidya Nagar Road, Dahisar (East)",

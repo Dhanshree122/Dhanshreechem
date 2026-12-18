@@ -5,6 +5,8 @@ import QuoteForm from "@/components/QuoteForm";
 import BrushCard from "@/components/BrushCard";
 import { Reveal, SplitReveal } from "@/components/Motion";
 import { SectionLabel } from "@/components/Bits";
+import BrandName from "@/components/BrandName";
+import { MailIcon, PhoneIcon, WhatsAppIcon } from "@/components/ContactIcons";
 import { mapDirectionsHref, mapEmbedSrc, site, telHref, waHref } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -30,7 +32,7 @@ export default function Contact() {
             Let&apos;s discuss supply, packing and <em>destination.</em>
           </SplitReveal>
           <p className="t-lead ch-hero-lead">
-            Reach {site.contactPerson} and the {site.name} team for availability, grade and packing guidance
+            Reach {site.contactPerson} and the <BrandName /> team for availability, grade and packing guidance
             on your next order.
           </p>
         </div>
@@ -42,11 +44,13 @@ export default function Contact() {
           <BrushCard
             className="ch-card rounded-xl"
             fillColor="#141414"
-            leadColor="#f5c62c"
-            trailColor="#d90404"
+            leadColor="#3a3a3a"
+            trailColor="#5a5a5a"
           >
             <span className="mono ch-card-eyebrow">Direct lines</span>
-            <h2 className="ch-card-title">{site.name}</h2>
+            <h2 className="ch-card-title">
+              <BrandName />
+            </h2>
             <p className="ch-card-addr">{site.addressLines.join(", ")}.</p>
 
             <div className="ch-lines">
@@ -58,8 +62,19 @@ export default function Contact() {
               <div className="ch-line">
                 <span className="mono">Phone / WhatsApp</span>
                 <div className="ch-phones">
-                  {site.phones.map((p) => (
-                    <a key={p} href={telHref(p)}>
+                  <a
+                    href={waHref()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="ch-icon-link"
+                    aria-label={`WhatsApp ${site.phones[0]}`}
+                  >
+                    <WhatsAppIcon className="ch-icon" />
+                    {site.phones[0]}
+                  </a>
+                  {site.phones.slice(1).map((p) => (
+                    <a key={p} href={telHref(p)} className="ch-icon-link" aria-label={`Call ${p}`}>
+                      <PhoneIcon className="ch-icon" />
                       {p}
                     </a>
                   ))}
@@ -68,7 +83,14 @@ export default function Contact() {
 
               <div className="ch-line">
                 <span className="mono">Email</span>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
+                <div className="ch-phones">
+                  {site.emails.map((e) => (
+                    <a key={e} href={`mailto:${e}`} className="ch-icon-link">
+                      <MailIcon className="ch-icon" />
+                      {e}
+                    </a>
+                  ))}
+                </div>
               </div>
 
               <div className="ch-line">
@@ -114,8 +136,11 @@ export default function Contact() {
           <Reveal className="visit-card rounded-xl c-1-4">
             <SectionLabel n="01">Visit our office</SectionLabel>
             <address data-stagger>
-              {site.addressLines.map((l) => (
-                <span key={l}>{l}</span>
+              {site.addressLines.map((l, i) => (
+                <span key={l}>
+                  {l}
+                  {i < site.addressLines.length - 1 ? "," : "."}
+                </span>
               ))}
             </address>
             <a href={mapDirectionsHref} target="_blank" rel="noopener noreferrer" className="btn btn-ink" data-stagger>

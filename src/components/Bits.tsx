@@ -1,10 +1,10 @@
 import HexLogo from "./HexLogo";
 
 /** "(02) — Portfolio" marker that sits in the first three grid columns of a section. */
-export function SectionLabel({ n, children, className = "" }: { n: string; children: React.ReactNode; className?: string }) {
+export function SectionLabel({ n, children, className = "" }: { n?: string; children: React.ReactNode; className?: string }) {
   return (
     <p className={`sec-label ${className}`}>
-      <span className="sec-n">({n})</span>
+      {n && <span className="sec-n">({n})</span>}
       <span className="sec-rule" />
       <span>{children}</span>
     </p>
@@ -12,7 +12,7 @@ export function SectionLabel({ n, children, className = "" }: { n: string; child
 }
 
 /** Rotating circular seal with the DSC mark in the middle. */
-export function Seal({ text = "Purity you trust • Dealers in chemicals • Since 2013 • ", className = "" }: { text?: string; className?: string }) {
+export function Seal({ text = "Purity you trust • Dealer of chemicals • Since 2013 • ", className = "" }: { text?: string; className?: string }) {
   return (
     <div className={`seal ${className}`} aria-hidden="true">
       <svg viewBox="0 0 200 200" className="seal-ring">

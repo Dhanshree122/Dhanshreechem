@@ -114,10 +114,14 @@ export default function Labels() {
                       <h3 className="gblade-name">{p.name}</h3>
                       <p className="gblade-spec-line mono">
                         <span>{p.formula}</span>
-                        <span className="gblade-sep" aria-hidden="true">
-                          ·
-                        </span>
-                        <span>CAS {p.cas}</span>
+                        {p.cas && (
+                          <>
+                            <span className="gblade-sep" aria-hidden="true">
+                              ·
+                            </span>
+                            <span>CAS {p.cas}</span>
+                          </>
+                        )}
                       </p>
                     </div>
 
