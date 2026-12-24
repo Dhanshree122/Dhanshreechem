@@ -4,7 +4,7 @@ import { TLink } from "./Transition";
 import { Magnetic, SplitReveal } from "./Motion";
 import { HexCluster, SectionLabel } from "./Bits";
 import HexLogo from "./HexLogo";
-import BrandName, { BrandNameTspans } from "./BrandName";
+import BrandName, { BrandWordmark } from "./BrandName";
 import { MailIcon, PhoneIcon, WhatsAppIcon } from "./ContactIcons";
 
 export default function Footer() {
@@ -135,18 +135,7 @@ export default function Footer() {
       </div>
 
       <div className="wrap footer-word" aria-hidden="true">
-        <svg viewBox="0 0 1200 175" className="footer-word-svg">
-          <text
-            x="600"
-            y="156"
-            textAnchor="middle"
-            textLength="1196"
-            lengthAdjust="spacingAndGlyphs"
-            className="footer-word-text"
-          >
-            <BrandNameTspans />
-          </text>
-        </svg>
+        <BrandWordmark className="footer-word-svg" />
       </div>
 
       <div className="wrap footer-base mono">

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, JetBrains_Mono, Instrument_Serif, UnifrakturMaguntia } from "next/font/google";
+import { Archivo, JetBrains_Mono, Instrument_Serif } from "next/font/google";
 import { site } from "@/lib/site";
 import SmoothScroll from "@/components/SmoothScroll";
 import { TransitionProvider } from "@/components/Transition";
@@ -15,8 +15,6 @@ import "./globals.css";
 const sans = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-sans-face", display: "swap" });
 const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif-face", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono-face", display: "swap" });
-// Old English blackletter for the company name, as in the brand artwork.
-const blackletter = UnifrakturMaguntia({ subsets: ["latin"], weight: "400", variable: "--font-blackletter-face", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -46,7 +44,7 @@ const businessJsonLd = {
   foundingDate: String(site.founded),
   address: {
     "@type": "PostalAddress",
-    streetAddress: "502, Paradise Tower, Misquita Nagar, Vidya Nagar Road, Dahisar (East)",
+    streetAddress: "502, Paradise Tower, Misquitta Nagar, Vidya Nagar Road, Dahisar (East)",
     addressLocality: "Mumbai",
     postalCode: "400068",
     addressRegion: "Maharashtra",
@@ -65,7 +63,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${serif.variable} ${mono.variable} ${blackletter.variable}`}
+      className={`${sans.variable} ${serif.variable} ${mono.variable}`}
       suppressHydrationWarning
     >
       <head>

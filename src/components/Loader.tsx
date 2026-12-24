@@ -70,7 +70,7 @@ export default function Loader() {
           </svg>
         </div>
         <div ref={real} className="loader-real">
-          <HexLogo size={220} priority />
+          <HexLogo size={420} priority />
         </div>
       </div>
       <div className="loader-meta mono">

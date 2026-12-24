@@ -16,11 +16,11 @@ export const site = {
   /** WhatsApp number in international format, digits only (same line as phones[0]) */
   whatsapp: "919892125015",
   addressLines: [
-    "502, Paradise Tower, Misquita Nagar",
+    "502, Paradise Tower, Misquitta Nagar",
     "Vidya Nagar Road, Dahisar (East)",
     "Mumbai 400 068, Maharashtra, India",
   ],
-  mapQuery: "Paradise Tower, Misquita Nagar, Vidya Nagar Road, Dahisar East, Mumbai 400068",
+  mapQuery: "Paradise Tower, Misquitta Nagar, Vidya Nagar Road, Dahisar East, Mumbai 400068",
 };
 
 export const nav = [

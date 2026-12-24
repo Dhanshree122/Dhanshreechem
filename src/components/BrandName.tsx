@@ -1,35 +1,39 @@
-import { Fragment } from "react";
+import { OLD_ENGLISH } from "./brandGlyphs";
 
-const WORDS = ["Dhan", "Shree", "Chem"];
+/** Lettering for the company name. Swap to CORSIVA (also in brandGlyphs.ts) to change it site-wide. */
+const G = OLD_ENGLISH;
+const VIEW_BOX = `${G.x} ${G.y} ${G.w} ${G.h}`;
 
 /**
- * The company name as the brand writes it: Old English blackletter,
- * red capitals (D, S, C) and yellow lowercase, matching the logo.
+ * The company name as the brand writes it: yellow capitals (D, S, C) and red lowercase.
+ * Sized in em, so it follows the font-size of the text around it and sits on the same baseline.
  */
 export default function BrandName({ className }: { className?: string }) {
   return (
     <span className={className ? `brand-word ${className}` : "brand-word"}>
-      {WORDS.map((w, i) => (
-        <Fragment key={w}>
-          {i > 0 && " "}
-          <span className="brand-word-cap">{w[0]}</span>
-          {w.slice(1)}
-        </Fragment>
-      ))}
+      <svg
+        viewBox={VIEW_BOX}
+        role="img"
+        aria-label="Dhan Shree Chem"
+        style={{
+          width: `${G.w / 1000}em`,
+          height: `${G.h / 1000}em`,
+          verticalAlign: `${-(G.y + G.h) / 1000}em`,
+        }}
+      >
+        <path className="brand-word-cap" d={G.caps} />
+        <path className="brand-word-rest" d={G.rest} />
+      </svg>
     </span>
   );
 }
 
-/** The same colouring for SVG text, e.g. the footer wordmark. */
-export function BrandNameTspans() {
+/** Full-width version for the footer. */
+export function BrandWordmark({ className }: { className?: string }) {
   return (
-    <>
-      {WORDS.map((w, i) => (
-        <Fragment key={w}>
-          <tspan fill="#d90404">{(i > 0 ? " " : "") + w[0]}</tspan>
-          <tspan fill="#f5c62c">{w.slice(1)}</tspan>
-        </Fragment>
-      ))}
-    </>
+    <svg viewBox={VIEW_BOX} className={className} aria-hidden="true">
+      <path className="brand-word-cap" d={G.caps} />
+      <path className="brand-word-rest" d={G.rest} />
+    </svg>
   );
 }

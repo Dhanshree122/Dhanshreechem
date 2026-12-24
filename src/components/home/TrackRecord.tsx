@@ -82,7 +82,7 @@ const nodes: NodeItem[] = [
   {
     id: "formats",
     right: "FORMATS",
-    pill: "Supplied in bulk tankers or packed in intact HDPE drums and IBCs to suit the plant’s intake requirements.",
+    pill: "Supplied in bulk tankers or packed in intact HDPE & IBC Drums to suit the plant’s intake requirements.",
     tilt: 3.5,
     align: "left",
     topPct: 86.5,

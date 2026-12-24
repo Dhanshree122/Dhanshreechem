@@ -142,7 +142,7 @@ const hexToVec3 = (hex: string) => {
 };
 
 const WORD = "PURITY";
-const STATEMENT = "Glycols, Confectionery ingredients and Industrial Solvents — sourced ethically,";
+const STATEMENT = "Glycols, Confectionery Ingredients and Industrial Solvents — sourced ethically,";
 const STATEMENT_HL = "delivered when promised.";
 const SERVICES = [
   { label: "Glycols", href: "/products#glycols" },

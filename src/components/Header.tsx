@@ -60,7 +60,7 @@ export default function Header() {
       <header className={`site-header${hidden && !open ? " is-hidden" : ""}${scrolled && !open ? " is-scrolled" : ""}${onLight && !open ? " on-light" : ""}`}>
         <div className="wrap grid12 header-inner">
           <TLink href="/" className="brand" aria-label={`${site.name} — home`}>
-            <HexLogo size={44} priority />
+            <HexLogo size={74} priority />
             <span className="brand-name">
               <BrandName />
               <small className="mono">{site.descriptor}</small>

@@ -458,7 +458,7 @@ em,
 }
 .loader-logo {
   position: relative;
-  width: clamp(150px, 18vw, 210px);
+  width: min(clamp(250px, 32vw, 420px), 60svh);
   aspect-ratio: 1225 / 1148;
 }
 .loader-mask {
@@ -589,20 +589,22 @@ em,
   line-height: 1.1;
   text-transform: uppercase;
 }
-/* Company name: Old English blackletter, red capitals, yellow lowercase (see BrandName.tsx) */
+/* Company name: traced lettering, yellow capitals, red lowercase (see BrandName.tsx) */
 .brand-word {
-  font-family: var(--font-blackletter-face), "Old English Text MT", "UnifrakturMaguntia", serif;
-  font-weight: 400;
-  font-style: normal;
-  font-stretch: 100%;
-  letter-spacing: 0;
-  text-transform: none;
-  color: #f5c62c;
+  white-space: nowrap;
   /* blackletter reads small next to Archivo, so lift it a little inside sentences */
   font-size: 1.2em;
 }
+.brand-word svg {
+  display: inline-block;
+  max-width: none;
+  overflow: visible;
+}
 .brand-word-cap {
-  color: #d90404;
+  fill: #f5c62c;
+}
+.brand-word-rest {
+  fill: #d90404;
 }
 .brand-name .brand-word {
   font-size: 1.45rem;
@@ -737,13 +739,8 @@ em,
 .menu-foot a:hover {
   color: var(--gold);
 }
+/* Below this width the logo, links and button no longer fit on one line */
 @media (max-width: 1100px) {
-  .nav-desktop {
-    grid-column: 5 / span 6;
-    gap: 20px;
-  }
-}
-@media (max-width: 960px) {
   .nav-desktop,
   .nav-cta {
     display: none;
@@ -753,14 +750,18 @@ em,
     justify-content: space-between;
   }
   .brand {
-    gap: 10px;
+    gap: 8px;
   }
   .brand img {
-    width: 36px;
+    width: 47px;
     height: auto;
   }
   .brand-name {
     font-size: 0.86rem;
+  }
+  /* shrinks only on very small phones, to clear the Menu button */
+  .brand-name .brand-word {
+    font-size: min(1.45rem, calc((100vw - 187px) / 7.55));
   }
   .brand-name small {
     font-size: 0.5rem;
@@ -2874,18 +2875,9 @@ em,
 .milestone-card--ink .milestone-body {
   color: rgba(255, 255, 255, 0.72);
 }
-.milestone-card--ink .milestone-title .brand-word,
-.milestone-card--ink .milestone-body .brand-word {
-  color: #f5c62c;
-}
-.milestone-card--yellow .milestone-body .brand-word {
-  color: #0b0b0b;
-}
-.milestone-card--red .milestone-body .brand-word {
-  color: #f5c62c;
-}
-.milestone-card--red .milestone-body .brand-word-cap {
-  color: #ffffff;
+/* yellow capitals would vanish on the yellow card */
+.milestone-card--yellow .brand-word-cap {
+  fill: #0b0b0b;
 }
 @media (max-width: 900px) {
   .story-milestones {
@@ -3695,6 +3687,7 @@ a.prow:hover .prow-arrow {
   color: var(--paper);
 }
 .ch-card-addr {
+  display: grid;
   color: var(--muted);
   font-size: 0.95rem;
   line-height: 1.55;
@@ -4482,12 +4475,6 @@ html.is-loading .sprog {
   width: 100%;
   height: auto;
   overflow: visible;
-}
-.footer-word-text {
-  font-family: var(--font-blackletter-face), "Old English Text MT", serif;
-  font-weight: 400;
-  font-size: 150px;
-  letter-spacing: 0;
 }
 .footer-base {
   position: relative;

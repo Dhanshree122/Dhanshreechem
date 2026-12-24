@@ -32,8 +32,8 @@ export default function Contact() {
             Let&apos;s discuss supply, packing and <em>destination.</em>
           </SplitReveal>
           <p className="t-lead ch-hero-lead">
-            Reach {site.contactPerson} and the <BrandName /> team for availability, grade and packing guidance
-            on your next order.
+            Reach {site.contactPerson} and M/S <BrandName /> team for availability, grade and packing guidance on
+            your next order.
           </p>
         </div>
       </section>
@@ -51,7 +51,14 @@ export default function Contact() {
             <h2 className="ch-card-title">
               <BrandName />
             </h2>
-            <p className="ch-card-addr">{site.addressLines.join(", ")}.</p>
+            <p className="ch-card-addr">
+              {site.addressLines.map((l, i) => (
+                <span key={l}>
+                  {l}
+                  {i < site.addressLines.length - 1 ? "," : "."}
+                </span>
+              ))}
+            </p>
 
             <div className="ch-lines">
               <div className="ch-line">
