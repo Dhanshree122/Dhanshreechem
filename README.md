@@ -32,7 +32,8 @@ Fonts: Inter Tight (display/body), Instrument Serif italic (accents), JetBrains 
 ## Contact, WhatsApp, form, map
 
 - All contact details live in `src/lib/site.ts` (phones, email, WhatsApp number, address, map query).
-- The quote form builds a ready-to-send enquiry and opens it in **WhatsApp** (to `site.whatsapp`) or the visitor's **email app** (to `site.email`) — no server needed.
+- The quote form posts to `/api/enquiry`, which emails the enquiry to the owner and a confirmation to the customer (`src/lib/mail.ts`). It needs the `SMTP_*` settings from `.env.example`, in `.env.local` and in the hosting dashboard, and a host that runs Node (not a static export).
+- "Send on WhatsApp" opens a ready-to-send enquiry to `site.whatsapp` and needs no server.
 - The Contact page embeds Google Maps for `site.mapQuery`, with a "Get directions" link.
 - Logo: `public/brand/logo.png` (transparent cut-out of the client's logo); app icon: `src/app/icon.png`.
 

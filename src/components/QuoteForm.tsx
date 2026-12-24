@@ -1,15 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useState, type FormEvent } from "react";
-import { site, waHref } from "@/lib/site";
-
-const INTEREST_OPTIONS = [
-  "Glycols",
-  "Confectionery products",
-  "Industrial chemicals & solvents",
-  "Multiple / other",
-] as const;
+import { useRef, useState, type FormEvent } from "react";
+import { INTEREST_OPTIONS, LIMITS } from "@/lib/enquiry";
+import { waHref } from "@/lib/site";
 
 function resolveInitialInterest(preset: string | null): string {
   if (!preset) return INTEREST_OPTIONS[0];
@@ -26,7 +20,13 @@ function resolveInitialInterest(preset: string | null): string {
   return "Multiple / other";
 }
 
-type Channel = "whatsapp" | "email";
+type Status = "idle" | "sending" | "sent" | "whatsapp";
+
+const ERRORS: Record<string, string> = {
+  invalid: "Please check your email address and the other details, then try again.",
+  rate: "Too many enquiries were sent just now. Please wait a few minutes, or use WhatsApp.",
+};
+const DEFAULT_ERROR = "Sorry, your enquiry could not be sent. Please try again, or send it on WhatsApp.";
 
 export default function QuoteForm() {
   const params = useSearchParams();
@@ -40,7 +40,10 @@ export default function QuoteForm() {
   const [message, setMessage] = useState(() =>
     preset ? `Interested in ${preset}. Please share grade availability, packing options and pricing.` : "",
   );
-  const [sent, setSent] = useState<Channel | null>(null);
+  const [status, setStatus] = useState<Status>("idle");
+  const [confirmed, setConfirmed] = useState(true);
+  const [error, setError] = useState("");
+  const trap = useRef<HTMLInputElement>(null);
 
   const buildBody = () =>
     [
@@ -57,44 +60,61 @@ export default function QuoteForm() {
       .filter((line) => line !== null)
       .join("\n");
 
-  const dispatch = (channel: Channel) => {
-    const body = buildBody();
-    if (channel === "whatsapp") {
-      window.open(waHref(body), "_blank", "noopener,noreferrer");
-    } else {
-      const subject = `Supply enquiry — ${interest}`;
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    }
-    setSent(channel);
+  const sendWhatsApp = () => {
+    window.open(waHref(buildBody()), "_blank", "noopener,noreferrer");
+    setStatus("whatsapp");
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!e.currentTarget.reportValidity()) return;
-    dispatch("whatsapp");
+    if (status === "sending") return;
+    setStatus("sending");
+    setError("");
+    try {
+      const res = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, company, email, phone, interest, message, website: trap.current?.value ?? "" }),
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error);
+      setConfirmed(data.confirmed);
+      setStatus("sent");
+    } catch (err) {
+      setError((err instanceof Error && ERRORS[err.message]) || DEFAULT_ERROR);
+      setStatus("idle");
+    }
   };
 
-  if (sent) {
+  if (status === "sent" || status === "whatsapp") {
+    const emailed = status === "sent";
     return (
-      <div className="cform cform-done rounded-xl">
-        <span className="mono cform-eyebrow">Enquiry ready</span>
+      <div className="cform cform-done rounded-xl" role="status">
+        <span className="mono cform-eyebrow">{emailed ? "Enquiry sent" : "Enquiry ready"}</span>
         <h3 className="cform-title">
           Thank you, <em>{name.split(" ")[0] || "there"}.</em>
         </h3>
         <p className="cform-sub">
-          Your enquiry has been prepared in {sent === "whatsapp" ? "WhatsApp" : "your email app"} — press{" "}
-          <strong>Send</strong> there and our team will respond with availability and packing guidance.
+          {!emailed ? (
+            <>
+              Your enquiry has been prepared in WhatsApp — press <strong>Send</strong> there and our team will respond
+              with availability and packing guidance.
+            </>
+          ) : confirmed ? (
+            <>
+              We have received your enquiry and sent a confirmation to <strong>{email}</strong>. If you do not see it,
+              please check your spam folder.
+            </>
+          ) : (
+            <>
+              We have received your enquiry, but the confirmation to <strong>{email}</strong> could not be sent. We will
+              contact you on <strong>{phone}</strong>.
+            </>
+          )}
         </p>
         <div className="cform-actions">
-          <button
-            type="button"
-            className="btn btn-ink btn-sm"
-            onClick={() => dispatch(sent === "whatsapp" ? "email" : "whatsapp")}
-          >
-            <span>{sent === "whatsapp" ? "Send by email instead" : "Send on WhatsApp instead"}</span>
-          </button>
-          <button type="button" className="link-arrow cform-reset" onClick={() => setSent(null)}>
-            Edit enquiry <span aria-hidden="true">→</span>
+          <button type="button" className="link-arrow cform-reset" onClick={() => setStatus("idle")}>
+            {emailed ? "Send another enquiry" : "Edit enquiry"} <span aria-hidden="true">→</span>
           </button>
         </div>
       </div>
@@ -115,6 +135,8 @@ export default function QuoteForm() {
             id="c-name"
             name="name"
             required
+            maxLength={LIMITS.name}
+            autoComplete="name"
             placeholder="Your name"
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -125,6 +147,8 @@ export default function QuoteForm() {
           <input
             id="c-company"
             name="company"
+            maxLength={LIMITS.company}
+            autoComplete="organization"
             placeholder="Organisation"
             value={company}
             onChange={(e) => setCompany(e.target.value)}
@@ -140,6 +164,7 @@ export default function QuoteForm() {
             name="email"
             type="email"
             required
+            maxLength={LIMITS.email}
             autoComplete="email"
             placeholder="you@company.com"
             value={email}
@@ -152,6 +177,9 @@ export default function QuoteForm() {
             id="c-phone"
             name="phone"
             required
+            type="tel"
+            maxLength={LIMITS.phone}
+            autoComplete="tel"
             placeholder="+91 ..."
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
@@ -182,15 +210,28 @@ export default function QuoteForm() {
           name="message"
           required
           rows={4}
+          maxLength={LIMITS.message}
           placeholder="Grade, monthly volume, packing preference, delivery city..."
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
       </div>
 
+      {/* Hidden from people; bots fill it in and are ignored by the server */}
+      <div className="cform-trap" aria-hidden="true">
+        <label htmlFor="c-website">Website</label>
+        <input ref={trap} id="c-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
+
+      {error && (
+        <p className="cform-error" role="alert">
+          {error}
+        </p>
+      )}
+
       <div className="cform-actions">
-        <button className="btn btn-ink" type="submit">
-          <span>Send enquiry</span>
+        <button className="btn btn-ink" type="submit" disabled={status === "sending"}>
+          <span>{status === "sending" ? "Sending..." : "Send enquiry"}</span>
         </button>
         <button
           type="button"
@@ -198,10 +239,10 @@ export default function QuoteForm() {
           onClick={(e) => {
             const form = e.currentTarget.closest("form");
             if (form && !form.reportValidity()) return;
-            dispatch("email");
+            sendWhatsApp();
           }}
         >
-          Send via email <span aria-hidden="true">→</span>
+          Send on WhatsApp <span aria-hidden="true">→</span>
         </button>
       </div>
     </form>
