@@ -44,7 +44,7 @@ const businessJsonLd = {
   foundingDate: String(site.founded),
   address: {
     "@type": "PostalAddress",
-    streetAddress: "502, Paradise Tower, Misquitta Nagar, Vidya Nagar Road, Dahisar (East)",
+    streetAddress: "502, Paradise Tower, Misquitta Nagar, Vidya Mandir Road, Dahisar (East)",
     addressLocality: "Mumbai",
     postalCode: "400068",
     addressRegion: "Maharashtra",

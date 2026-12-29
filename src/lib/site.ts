@@ -17,10 +17,10 @@ export const site = {
   whatsapp: "919892125015",
   addressLines: [
     "502, Paradise Tower, Misquitta Nagar",
-    "Vidya Nagar Road, Dahisar (East)",
+    "Vidya Mandir Road, Dahisar (East)",
     "Mumbai 400 068, Maharashtra, India",
   ],
-  mapQuery: "Paradise Tower, Misquitta Nagar, Vidya Nagar Road, Dahisar East, Mumbai 400068",
+  mapQuery: "Paradise Tower, Misquitta Nagar, Vidya Mandir Road, Dahisar East, Mumbai 400068",
 };
 
 export const nav = [
