@@ -26,7 +26,7 @@ export function SplitReveal({
     if (!el) return;
     gsap.set(el, { visibility: "visible" });
     if (prefersReducedMotion()) return;
-    SplitText.create(el, {
+    const split = SplitText.create(el, {
       type: "lines",
       mask: "lines",
       autoSplit: true,
@@ -41,6 +41,7 @@ export function SplitReveal({
         });
       },
     });
+    return () => split.revert();
   }, ref);
   return (
     <Comp ref={ref} className={`split ${className}`}>
@@ -66,6 +67,7 @@ export function ScrubText({ className = "", children }: { className?: string; ch
         scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 55%", scrub: true },
       },
     );
+    return () => split.revert();
   }, ref);
   return (
     <p ref={ref} className={className}>

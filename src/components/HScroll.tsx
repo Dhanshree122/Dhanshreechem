@@ -41,6 +41,8 @@ export default function HScroll({ children, head }: { children: ReactNode; head:
         });
       });
     });
+
+    return () => mm.revert();
   }, ref);
 
   return (

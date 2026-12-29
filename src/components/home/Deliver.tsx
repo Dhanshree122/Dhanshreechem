@@ -183,6 +183,8 @@ export default function Deliver() {
       // Hold final beat so user can read Chapter 03 before unpinning
       tl.to({}, { duration: 0.45 }, 5.75);
     });
+
+    return () => mm.revert();
   }, sectionRef);
 
   return (

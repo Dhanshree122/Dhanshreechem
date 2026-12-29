@@ -4,11 +4,13 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import { useGSAP } from "@gsap/react";
-import { useEffect, type RefObject } from "react";
+import { useEffect, useLayoutEffect, type RefObject } from "react";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, SplitText, useGSAP);
 }
+
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
 export { gsap, ScrollTrigger, SplitText, useGSAP };
 
@@ -41,17 +43,28 @@ export function whenReady(cb: () => void) {
   };
 }
 
-/** Create GSAP animations after the loader/fonts, scoped and auto-reverted on unmount. */
-export function useReadyAnim(fn: () => void, scope: RefObject<HTMLElement | null>) {
-  useEffect(() => {
+/** Create GSAP animations after the loader/fonts, scoped and synchronously reverted before React unmount. */
+export function useReadyAnim(fn: () => void | (() => void), scope: RefObject<HTMLElement | null>) {
+  useIsomorphicLayoutEffect(() => {
+    let alive = true;
+    let userCleanup: void | (() => void);
     const ctx = gsap.context(() => {}, scope.current ?? undefined);
     const cancel = whenReady(() => {
-      ctx.add(fn);
+      if (!alive || (scope.current && !scope.current.isConnected)) return;
+      ctx.add(() => {
+        userCleanup = fn();
+      });
       ScrollTrigger.refresh();
     });
     return () => {
+      alive = false;
       cancel();
-      ctx.revert();
+      try {
+        if (typeof userCleanup === "function") userCleanup();
+      } catch {}
+      try {
+        ctx.revert();
+      } catch {}
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

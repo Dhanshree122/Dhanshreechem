@@ -49,6 +49,8 @@ export default function Labels() {
         },
       });
     });
+
+    return () => mm.revert();
   }, sectionRef);
 
   return (
